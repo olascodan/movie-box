@@ -1,0 +1,15 @@
+{
+  "name": "movie-box-desktop",
+  "version": "1.0.0",
+  "description": "MovieBox - a functional desktop movie discovery app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "npx serve ."
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

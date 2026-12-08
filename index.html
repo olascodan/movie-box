@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MovieBox - Discover movies, watch trailers, and build your watchlist.">
+  <title>MovieBox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-icon"></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MovieBox</span>
+          <span class="brand-tag">Desktop Cinema</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <p class="nav-label">Browse</p>
+        <button class="nav-item active" data-view="home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-item" data-view="trending">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>
+          <span>Trending</span>
+        </button>
+        <button class="nav-item" data-view="top_rated">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9z"/></svg>
+          <span>Top Rated</span>
+        </button>
+        <button class="nav-item" data-view="upcoming">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <span>Upcoming</span>
+        </button>
+
+        <p class="nav-label nav-label-mt">Library</p>
+        <button class="nav-item" data-view="watchlist">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 21 12 16 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>My Watchlist</span>
+          <span class="nav-badge" id="watchlistCount">0</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.8-3.1-2.5 1a7 7 0 0 0-1.7-1l-.4-2.6h-3.6l-.4 2.6c-.6.2-1.2.6-1.7 1l-2.5-1-1.8 3.1L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.8 3.1 2.5-1c.5.4 1.1.8 1.7 1l.4 2.6h3.6l.4-2.6c.6-.2 1.2-.6 1.7-1l2.5 1 1.8-3.1L18.9 13c.1-.3.1-.7.1-1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-note">
+          <p class="sidebar-note-title" id="dataModeLabel">Demo mode</p>
+          <p class="sidebar-note-text" id="dataModeText">Showing built-in movies. Add a TMDB API key in Settings for live data.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <p class="eyebrow" id="eyebrow">Your personal movie hub</p>
+          <h1 class="page-title" id="pageTitle">Discover <span class="title-accent">great films</span></h1>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Search movies..." autocomplete="off" aria-label="Search movies">
+            <kbd class="search-kbd" id="searchKbd">/</kbd>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- Hero -->
+        <section class="hero" id="heroSection" aria-label="Featured movie">
+          <div class="hero-backdrop" id="heroBackdrop"></div>
+          <div class="hero-scrim"></div>
+          <div class="hero-body">
+            <p class="hero-label">Featured pick</p>
+            <h2 class="hero-title" id="heroTitle">Loading...</h2>
+            <div class="hero-meta" id="heroMeta"></div>
+            <p class="hero-overview" id="heroOverview"></p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="heroDetailsBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                View details
+              </button>
+              <button class="btn btn-secondary" id="heroWatchlistBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="18" height="18"><path d="M19 21 12 16 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <span id="heroWatchlistLabel">Add to watchlist</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-poster-wrap">
+            <img class="hero-poster" id="heroPoster" src="" alt="" loading="eager">
+          </div>
+        </section>
+
+        <!-- Section heading + filters -->
+        <div class="section-bar">
+          <div>
+            <h2 class="section-title" id="sectionTitle">Popular right now</h2>
+            <p class="section-sub" id="sectionSub">Movies people are watching and talking about.</p>
+          </div>
+          <div class="filters" id="genreFilters" aria-label="Genre filters">
+            <!-- genre chips injected by JS -->
+          </div>
+        </div>
+
+        <!-- Movie grid -->
+        <section class="movie-grid" id="movieGrid" aria-label="Movies" aria-live="polite">
+          <!-- cards injected by JS -->
+        </section>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="40" height="40"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m8 8 3 2-3 2z" fill="currentColor" stroke="none"/><path d="M2 8h20"/></svg>
+          </div>
+          <h3 class="empty-title" id="emptyTitle">No movies found</h3>
+          <p class="empty-text" id="emptyText">Try a different search or filter.</p>
+        </div>
+
+        <!-- Settings panel (shown when settings view active) -->
+        <section class="settings-panel" id="settingsPanel" hidden aria-label="Settings">
+          <div class="settings-card">
+            <h2 class="settings-title">Settings</h2>
+            <p class="settings-lead">MovieBox works out of the box with built-in demo data. To browse live movies from The Movie Database (TMDB), add your free API key below.</p>
+
+            <div class="field">
+              <label class="field-label" for="apiKeyInput">TMDB API key (v3)</label>
+              <p class="field-hint">Get a free key at themoviedb.org (Settings &gt; API). The key is stored locally on this device only.</p>
+              <div class="field-row">
+                <input type="password" id="apiKeyInput" class="field-input" placeholder="Paste your TMDB API key" autocomplete="off" spellcheck="false">
+                <button class="btn btn-secondary btn-small" id="toggleKeyBtn" type="button">Show</button>
+              </div>
+            </div>
+
+            <div class="field-actions">
+              <button class="btn btn-primary" id="saveKeyBtn" type="button">Save key</button>
+              <button class="btn btn-ghost" id="clearKeyBtn" type="button">Remove key</button>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <div class="field">
+              <p class="field-label">Data &amp; storage</p>
+              <p class="field-hint">Your watchlist and settings are saved in your browser's local storage on this computer.</p>
+              <div class="field-actions">
+                <button class="btn btn-ghost btn-danger" id="clearWatchlistBtn" type="button">Clear watchlist</button>
+              </div>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <div class="about-block">
+              <p class="field-label">About MovieBox</p>
+              <p class="field-hint">MovieBox Desktop v1.0.0. A functional movie discovery app. Movie data and images are provided by TMDB when an API key is configured. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>MovieBox Desktop. Built for discovering films you'll love.</p>
+        <p class="footer-right" id="footerStatus">Ready</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Movie detail modal -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-media">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <img class="modal-poster" id="modalPoster" src="" alt="">
+      </div>
+      <div class="modal-body">
+        <p class="modal-eyebrow" id="modalEyebrow">Movie details</p>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-genres" id="modalGenres"></div>
+        <p class="modal-overview" id="modalOverview"></p>
+        <div class="modal-info-grid">
+          <div class="info-item">
+            <span class="info-label">Release date</span>
+            <span class="info-value" id="modalRelease"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Rating</span>
+            <span class="info-value" id="modalRating"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Language</span>
+            <span class="info-value" id="modalLang"></span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Popularity</span>
+            <span class="info-value" id="modalPopularity"></span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modalWatchlistBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="18" height="18"><path d="M19 21 12 16 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span id="modalWatchlistLabel">Add to watchlist</span>
+          </button>
+          <a class="btn btn-secondary" id="modalTrailerBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>
+            Watch trailer
+          </a>
+          <a class="btn btn-ghost" id="modalTmdbBtn" href="#" target="_blank" rel="noopener noreferrer">
+            Open on TMDB
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
